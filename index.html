@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Rise of British in India — Practice Test</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0f1f3d;
+    --crimson: #8b1a1a;
+    --gold: #c9a84c;
+    --cream: #faf6ef;
+    --parchment: #f0e8d8;
+    --dark-text: #1a1209;
+    --mid: #5c4a2a;
+    --light-border: #d4c09a;
+    --correct: #1a6b3a;
+    --wrong: #8b1a1a;
+    --correct-bg: #e8f5ee;
+    --wrong-bg: #fdf0f0;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Source Serif 4', Georgia, serif;
+    background: var(--cream);
+    color: var(--dark-text);
+    min-height: 100vh;
+  }
+
+  /* ── COVER ── */
+  #cover {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: var(--navy);
+    background-image:
+      radial-gradient(ellipse at 20% 50%, rgba(201,168,76,0.08) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 20%, rgba(139,26,26,0.15) 0%, transparent 50%);
+    padding: 40px 20px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  #cover::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      repeating-linear-gradient(0deg, transparent, transparent 40px, rgba(201,168,76,0.03) 40px, rgba(201,168,76,0.03) 41px),
+      repeating-linear-gradient(90deg, transparent, transparent 40px, rgba(201,168,76,0.03) 40px, rgba(201,168,76,0.03) 41px);
+  }
+
+  .cover-frame {
+    border: 2px solid var(--gold);
+    padding: 44px 54px;
+    max-width: 640px;
+    width: 100%;
+    position: relative;
+    text-align: center;
+  }
+  .cover-frame::before, .cover-frame::after {
+    content: '✦';
+    position: absolute;
+    color: var(--gold);
+    font-size: 20px;
+    background: var(--navy);
+    padding: 0 12px;
+  }
+  .cover-frame::before { top: -14px; left: 50%; transform: translateX(-50%); }
+  .cover-frame::after { bottom: -14px; left: 50%; transform: translateX(-50%); }
+
+  .cover-badge {
+    display: inline-block;
+    background: var(--crimson);
+    color: white;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    padding: 5px 18px;
+    margin-bottom: 20px;
+  }
+
+  .cover-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(26px, 5vw, 40px);
+    font-weight: 900;
+    color: var(--gold);
+    line-height: 1.2;
+    margin-bottom: 6px;
+  }
+
+  .cover-subtitle {
+    font-size: 12px;
+    color: rgba(201,168,76,0.6);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 22px;
+  }
+
+  .topics-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    justify-content: center;
+    margin-bottom: 24px;
+  }
+
+  .topic-chip {
+    background: rgba(201,168,76,0.1);
+    border: 1px solid rgba(201,168,76,0.3);
+    color: rgba(201,168,76,0.8);
+    font-size: 10px;
+    letter-spacing: 1px;
+    padding: 4px 12px;
+    text-transform: uppercase;
+  }
+
+  .cover-divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 16px 0;
+  }
+  .cover-divider span { flex: 1; height: 1px; background: var(--gold); opacity: 0.3; }
+  .cover-divider em { color: var(--gold); opacity: 0.6; font-style: normal; font-size: 11px; letter-spacing: 1px; }
+
+  .form-group { margin-bottom: 14px; text-align: left; }
+  .form-group label {
+    display: block;
+    color: rgba(201,168,76,0.8);
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 5px;
+  }
+  .form-group input {
+    width: 100%;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(201,168,76,0.3);
+    color: white;
+    font-family: 'Source Serif 4', serif;
+    font-size: 14px;
+    padding: 10px 13px;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .form-group input:focus { border-color: var(--gold); background: rgba(255,255,255,0.08); }
+
+  .start-btn {
+    width: 100%;
+    margin-top: 6px;
+    padding: 14px;
+    background: var(--gold);
+    color: var(--navy);
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    font-weight: 700;
+    border: none;
+    cursor: pointer;
+    letter-spacing: 1px;
+    transition: all 0.2s;
+  }
+  .start-btn:hover { background: #e0bc60; transform: translateY(-1px); }
+  .cover-info { color: rgba(201,168,76,0.4); font-size: 11px; margin-top: 14px; letter-spacing: 1px; }
+
+  /* ── TEST PAGE ── */
+  #test-page { display: none; }
+
+  .test-header {
+    background: var(--navy);
+    padding: 14px 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.3);
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .test-header-title { font-family: 'Playfair Display', serif; color: var(--gold); font-size: 16px; }
+  .student-info-bar { color: rgba(201,168,76,0.7); font-size: 11px; letter-spacing: 1px; }
+
+  .progress-wrap { display: flex; align-items: center; gap: 10px; }
+  .progress-bar { width: 120px; height: 4px; background: rgba(255,255,255,0.1); border-radius: 2px; overflow: hidden; }
+  .progress-fill { height: 100%; background: var(--gold); width: 0%; transition: width 0.4s ease; border-radius: 2px; }
+  .progress-text { color: rgba(201,168,76,0.7); font-size: 11px; letter-spacing: 1px; white-space: nowrap; }
+
+  .test-body { max-width: 820px; margin: 0 auto; padding: 30px 20px 60px; }
+
+  .section-label {
+    font-family: 'Playfair Display', serif;
+    font-size: 13px;
+    color: var(--crimson);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin: 32px 0 6px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .section-label::after { content: ''; flex: 1; height: 1px; background: var(--light-border); }
+
+  .section-desc {
+    background: var(--parchment);
+    border-left: 3px solid var(--gold);
+    padding: 7px 14px;
+    font-size: 12px;
+    color: var(--mid);
+    margin-bottom: 14px;
+    font-style: italic;
+  }
+
+  .question-card {
+    background: white;
+    border: 1px solid var(--light-border);
+    border-left: 4px solid var(--navy);
+    padding: 18px 22px;
+    margin-bottom: 12px;
+    transition: box-shadow 0.2s;
+  }
+  .question-card:hover { box-shadow: 0 4px 16px rgba(15,31,61,0.07); }
+
+  .q-number { font-size: 10px; color: var(--mid); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 6px; }
+  .q-text { font-size: 14px; color: var(--dark-text); line-height: 1.6; margin-bottom: 13px; font-weight: 600; }
+
+  .options { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+  @media (max-width: 520px) { .options { grid-template-columns: 1fr; } }
+
+  .option-label {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 9px 12px;
+    border: 1px solid var(--light-border);
+    cursor: pointer;
+    transition: all 0.15s;
+    font-size: 13px;
+    color: var(--dark-text);
+    background: var(--cream);
+    user-select: none;
+  }
+  .option-label:hover { border-color: var(--navy); background: var(--parchment); }
+  .option-label input[type="radio"] { display: none; }
+
+  .option-dot {
+    width: 16px; height: 16px;
+    border: 2px solid var(--light-border);
+    border-radius: 50%;
+    flex-shrink: 0;
+    transition: all 0.15s;
+  }
+
+  .option-label:has(input:checked) { border-color: var(--navy); background: #e8ecf5; }
+  .option-label:has(input:checked) .option-dot { border-color: var(--navy); background: var(--navy); box-shadow: inset 0 0 0 3px white; }
+
+  .option-label.correct { border-color: var(--correct) !important; background: var(--correct-bg) !important; color: var(--correct); }
+  .option-label.correct .option-dot { border-color: var(--correct); background: var(--correct); }
+  .option-label.wrong { border-color: var(--wrong) !important; background: var(--wrong-bg) !important; color: var(--wrong); }
+  .option-label.wrong .option-dot { border-color: var(--wrong); background: var(--wrong); }
+
+  .submit-wrap { text-align: center; margin-top: 36px; }
+  .submit-btn {
+    padding: 14px 55px;
+    background: var(--crimson);
+    color: white;
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    font-weight: 700;
+    border: none;
+    cursor: pointer;
+    letter-spacing: 1px;
+    transition: all 0.2s;
+  }
+  .submit-btn:hover { background: #6e1515; transform: translateY(-1px); }
+
+  .unanswered-warning {
+    background: #fff8e6;
+    border: 1px solid #e6c44f;
+    color: #7a5c00;
+    padding: 10px 18px;
+    margin-bottom: 16px;
+    font-size: 12px;
+    display: none;
+    text-align: center;
+  }
+
+  /* ── RESULTS ── */
+  #results-page { display: none; }
+
+  .results-hero {
+    background: var(--navy);
+    background-image: radial-gradient(ellipse at 30% 50%, rgba(201,168,76,0.1) 0%, transparent 60%);
+    padding: 50px 24px;
+    text-align: center;
+  }
+
+  .results-name { color: rgba(201,168,76,0.7); font-size: 12px; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 6px; }
+
+  .score-circle {
+    width: 155px; height: 155px;
+    border: 3px solid var(--gold);
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin: 20px auto;
+    background: rgba(201,168,76,0.05);
+  }
+
+  .score-number { font-family: 'Playfair Display', serif; font-size: 50px; font-weight: 900; color: var(--gold); line-height: 1; }
+  .score-total { color: rgba(201,168,76,0.6); font-size: 12px; letter-spacing: 1px; }
+  .score-percent { font-family: 'Playfair Display', serif; font-size: 26px; color: white; margin-bottom: 8px; }
+
+  .score-grade {
+    display: inline-block;
+    padding: 7px 24px;
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 600;
+    margin-bottom: 16px;
+  }
+  .grade-A { background: #1a6b3a; color: white; }
+  .grade-B { background: #2e6b8a; color: white; }
+  .grade-C { background: #8a6e2e; color: white; }
+  .grade-D { background: #8b1a1a; color: white; }
+
+  .score-message { color: rgba(255,255,255,0.7); font-size: 14px; max-width: 420px; margin: 0 auto; line-height: 1.6; font-style: italic; }
+
+  .section-scores {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 24px;
+  }
+
+  .sec-score-chip {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(201,168,76,0.25);
+    padding: 8px 16px;
+    text-align: center;
+    min-width: 90px;
+  }
+  .sec-score-chip .sec-name { color: rgba(201,168,76,0.6); font-size: 9px; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 3px; }
+  .sec-score-chip .sec-val { color: var(--gold); font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 700; }
+
+  .results-breakdown { max-width: 750px; margin: 0 auto; padding: 36px 20px 60px; }
+  .breakdown-title { font-family: 'Playfair Display', serif; font-size: 19px; color: var(--navy); margin-bottom: 16px; padding-bottom: 8px; border-bottom: 2px solid var(--light-border); }
+
+  .result-section-label { font-size: 11px; color: var(--crimson); letter-spacing: 2px; text-transform: uppercase; margin: 20px 0 10px; font-weight: 600; }
+
+  .result-item {
+    padding: 13px 16px;
+    margin-bottom: 8px;
+    border: 1px solid var(--light-border);
+    border-left: 4px solid;
+  }
+  .result-item.correct-item { border-left-color: var(--correct); background: var(--correct-bg); }
+  .result-item.wrong-item { border-left-color: var(--wrong); background: var(--wrong-bg); }
+
+  .result-q { font-size: 12px; font-weight: 600; margin-bottom: 5px; color: var(--dark-text); }
+  .result-your { font-size: 11px; margin-bottom: 2px; }
+  .result-correct-ans { font-size: 11px; color: var(--correct); font-weight: 600; }
+  .result-your.wrong { color: var(--wrong); }
+  .result-your.correct { color: var(--correct); }
+
+  .retry-btn {
+    display: block;
+    margin: 0 auto 20px;
+    padding: 12px 44px;
+    background: var(--navy);
+    color: var(--gold);
+    font-family: 'Playfair Display', serif;
+    font-size: 15px;
+    font-weight: 700;
+    border: 2px solid var(--gold);
+    cursor: pointer;
+    letter-spacing: 1px;
+    transition: all 0.2s;
+  }
+  .retry-btn:hover { background: var(--gold); color: var(--navy); }
+</style>
+</head>
+<body>
+
+<!-- COVER -->
+<div id="cover">
+  <div class="cover-frame">
+    <div class="cover-badge">Class VII · Social Studies · Full Unit</div>
+    <div class="cover-title">The Rise of British</div>
+    <div class="cover-title" style="color:white; font-size:clamp(20px,3.5vw,30px);">in India</div>
+    <div class="cover-subtitle">Practice Test · 30 Questions</div>
+
+    <div class="topics-list">
+      <span class="topic-chip">Battle of Plassey</span>
+      <span class="topic-chip">Battle of Buxar</span>
+      <span class="topic-chip">Haider Ali & Tipu Sultan</span>
+      <span class="topic-chip">British Strategies</span>
+      <span class="topic-chip">War of 1857 — Causes</span>
+      <span class="topic-chip">Consequences & Effects</span>
+    </div>
+
+    <div class="cover-divider"><span></span><em>Student Details</em><span></span></div>
+
+    <div class="form-group">
+      <label>Full Name</label>
+      <input type="text" id="student-name" placeholder="Enter your full name" />
+    </div>
+    <div class="form-group">
+      <label>Class / Section</label>
+      <input type="text" id="student-class" placeholder="e.g. VII-A" />
+    </div>
+
+    <button class="start-btn" onclick="startTest()">Begin the Test →</button>
+    <div class="cover-info">30 Questions · 5 per topic · Multiple Choice · No time limit</div>
+  </div>
+</div>
+
+<!-- TEST PAGE -->
+<div id="test-page">
+  <div class="test-header">
+    <div class="test-header-title">Rise of British in India</div>
+    <div class="student-info-bar" id="header-student"></div>
+    <div class="progress-wrap">
+      <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+      <div class="progress-text" id="progress-text">0 / 30</div>
+    </div>
+  </div>
+  <div class="test-body">
+    <div class="unanswered-warning" id="warning"></div>
+    <div id="questions-container"></div>
+    <div class="submit-wrap">
+      <button class="submit-btn" onclick="submitTest()">Submit Test</button>
+    </div>
+  </div>
+</div>
+
+<!-- RESULTS -->
+<div id="results-page">
+  <div class="results-hero">
+    <div class="results-name" id="result-name"></div>
+    <div class="score-circle">
+      <div class="score-number" id="result-score"></div>
+      <div class="score-total">out of 30</div>
+    </div>
+    <div class="score-percent" id="result-percent"></div>
+    <div class="score-grade" id="result-grade"></div>
+    <div class="score-message" id="result-message"></div>
+    <div class="section-scores" id="section-scores"></div>
+  </div>
+  <div class="results-breakdown">
+    <button class="retry-btn" onclick="retryTest()">Try Again</button>
+    <div class="breakdown-title">Full Question Review</div>
+    <div id="result-details"></div>
+  </div>
+</div>
+
+<script>
+const sections = [
+  {
+    label: "Section A — Battle of Plassey (1757)",
+    desc: "Causes, key figures, betrayal and results of the Battle of Plassey",
+    short: "Plassey",
+    questions: [
+      { q: "Who was the Nawab of Bengal at the time of the Battle of Plassey?", opts: ["Mir Jafar", "Mir Qasim", "Siraj-ud-Daulah", "Bahadur Shah Zafar"], ans: 2 },
+      { q: "Which British general led the forces at the Battle of Plassey?", opts: ["Hector Munro", "Robert Clive", "Arthur Wellesley", "Warren Hastings"], ans: 1 },
+      { q: "What secret deal did Mir Jafar make with the British?", opts: ["Share Bengal's wealth equally", "Help defeat the Nawab and become the Nawab of Bengal", "Spy for the British in the Mughal court", "Surrender Bengal without a battle"], ans: 1 },
+      { q: "What did Mir Jafar do during the Battle of Plassey?", opts: ["Fought bravely for the Nawab", "Led a cavalry charge against the British", "Stood still and did not fight", "Fled the battlefield before the battle"], ans: 2 },
+      { q: "What was the main significance of the Battle of Plassey (1757)?", opts: ["It ended the Mughal Empire", "It started the War of Independence", "It marked the beginning of British power in India", "It gave British control over Mysore"], ans: 2 },
+    ]
+  },
+  {
+    label: "Section B — Battle of Buxar (1764)",
+    desc: "The Indian alliance, the battle, and the Treaty of Allahabad",
+    short: "Buxar",
+    questions: [
+      { q: "Who were the three rulers who united against the British at the Battle of Buxar?", opts: ["Siraj-ud-Daulah, Tipu Sultan, Haider Ali", "Mir Qasim, Shuja-ud-Daulah, Shah Alam II", "Mir Jafar, Nana Sahib, Rani Lakshmibai", "Bahadur Shah Zafar, Mir Qasim, Tipu Sultan"], ans: 1 },
+      { q: "Who was Shah Alam II and why was his involvement in Buxar significant?", opts: ["He was the Nawab of Awadh — his state was threatened", "He was the Mughal Emperor — his name united people across India", "He was the King of Mysore — he wanted revenge on the British", "He was the Nawab of Bengal — he wanted his throne back"], ans: 1 },
+      { q: "Why did the Indian alliance lose the Battle of Buxar despite having a large army?", opts: ["They had fewer weapons", "They surrendered before the battle", "Poor coordination — each ruler had different goals", "Their leaders were captured before the battle"], ans: 2 },
+      { q: "What did the Treaty of Allahabad (1765) give the British?", opts: ["The right to appoint a Viceroy", "The right to collect taxes over Bengal, Bihar and Orissa", "Full control over the Mughal throne", "Permission to build military forts across India"], ans: 1 },
+      { q: "Why is the Battle of Buxar considered more important than the Battle of Plassey?", opts: ["More soldiers died at Buxar", "Buxar confirmed British dominance — even a combined Indian alliance could not stop them", "Plassey was fought by a smaller army", "Buxar ended the Mughal Empire completely"], ans: 1 },
+    ]
+  },
+  {
+    label: "Section C — Haider Ali & Tipu Sultan",
+    desc: "The resistance of Mysore — strategies, strengths, and final defeat",
+    short: "Haider & Tipu",
+    questions: [
+      { q: "How did Haider Ali become the ruler of Mysore?", opts: ["He was born into the royal family", "He was appointed by the Mughal Emperor", "He rose from soldier to ruler through military brilliance", "The British placed him on the throne"], ans: 2 },
+      { q: "What military strategy did the British use against both Haider Ali and Tipu Sultan?", opts: ["Attacking them directly with a large army", "Forming alliances with Marathas and Nizam of Hyderabad to surround Mysore", "Bribing their soldiers to defect", "Using rockets captured from Mysore against them"], ans: 1 },
+      { q: "Why was Tipu Sultan called the Tiger of Mysore?", opts: ["He kept tigers as pets in his palace", "He was known for exceptional courage and ferocity in battle", "He used tigers in his army", "He wore a tiger skin in battle"], ans: 1 },
+      { q: "What did Tipu Sultan do to seek help against the British?", opts: ["He appealed to the Mughal Emperor", "He asked the Nawab of Bengal for soldiers", "He sent letters to France asking for military support", "He formed an alliance with the Marathas"], ans: 2 },
+      { q: "Where and when did Tipu Sultan die?", opts: ["1782, in open battle near Mysore", "1799, defending his capital Srirangapatna", "1764, at the Battle of Buxar", "1805, in exile in Burma"], ans: 1 },
+    ]
+  },
+  {
+    label: "Section D — How the British Strengthened Their Rule",
+    desc: "Military control, Subsidiary Alliance, economic exploitation, Divide and Rule",
+    short: "British Rule",
+    questions: [
+      { q: "What was the Subsidiary Alliance and why was it a trap for Indian rulers?", opts: ["A trade deal that benefited both sides equally", "A deal where rulers accepted British troops, losing control of their army and foreign policy", "A military alliance against common enemies", "An agreement to share tax revenue with the British"], ans: 1 },
+      { q: "What was the Doctrine of Lapse?", opts: ["A policy of religious conversion of Indian rulers", "A policy where British took over kingdoms with no natural male heir", "A trade restriction on Indian goods", "A military strategy of surrounding enemy kingdoms"], ans: 1 },
+      { q: "What does 'Divide and Rule' mean?", opts: ["Dividing India into British provinces for easier administration", "Turning Indian rulers and communities against each other to maintain control", "Splitting the army into Hindu and Muslim regiments", "Dividing tax collection between regions"], ans: 1 },
+      { q: "How did the British destroy India's famous textile industry?", opts: ["They banned all Indian cloth production", "They burned Indian factories and workshops", "They flooded India with cheap British goods, putting Indian weavers out of work", "They taxed Indian cloth makers extremely heavily"], ans: 2 },
+      { q: "What happened to India's raw materials like cotton under British rule?", opts: ["They were stored in India for local use", "They were sent to Britain cheaply and finished goods were sold back to Indians at high prices", "They were distributed to Indian farmers for free", "They were used to build railways across India"], ans: 1 },
+    ]
+  },
+  {
+    label: "Section E — War of Independence 1857: Causes",
+    desc: "Political, economic, social, religious and military reasons behind the 1857 uprising",
+    short: "1857 Causes",
+    questions: [
+      { q: "Which kingdoms were taken over by the British using the Doctrine of Lapse?", opts: ["Bengal, Bihar, Orissa", "Jhansi, Satara, Nagpur", "Mysore, Punjab, Sindh", "Delhi, Agra, Lucknow"], ans: 1 },
+      { q: "What was the immediate cause of the War of Independence 1857?", opts: ["The exile of Bahadur Shah Zafar", "The removal of the Nawab of Awadh", "Greased Enfield rifle cartridges rumored to contain cow and pig fat", "High land taxes on farmers"], ans: 2 },
+      { q: "Who was the first sepoy to refuse the Enfield cartridge and attack a British officer?", opts: ["Nana Sahib", "Rani Lakshmibai", "Mangal Pandey", "Bahadur Shah Zafar"], ans: 2 },
+      { q: "On which date did the War of Independence officially begin in Meerut?", opts: ["10 March 1857", "9 May 1857", "10 May 1857", "15 August 1857"], ans: 2 },
+      { q: "Which of the following was a social cause of the 1857 rebellion?", opts: ["High land taxes forcing farmers into debt", "British trying to impose Western education and fear of forced religious conversion", "Sepoys being paid less than British soldiers", "The Doctrine of Lapse taking over Indian kingdoms"], ans: 1 },
+    ]
+  },
+  {
+    label: "Section F — Consequences & Effects of 1857",
+    desc: "What changed after the rebellion — the end of Company rule and long-term impact",
+    short: "1857 Effects",
+    questions: [
+      { q: "What happened to Bahadur Shah Zafar after the 1857 rebellion?", opts: ["He was hanged publicly in Delhi", "He was exiled to Rangoon, Burma", "He was allowed to keep his title but lost all power", "He escaped to Afghanistan"], ans: 1 },
+      { q: "What happened to the East India Company after 1857?", opts: ["It gained more power over India", "It was dissolved in 1858 and British Crown took direct control", "It merged with the British army", "It continued ruling India for another 50 years"], ans: 1 },
+      { q: "Who was appointed to govern India on behalf of the British Crown after 1857?", opts: ["A Prime Minister", "A General", "A Viceroy", "A Governor of Bengal"], ans: 2 },
+      { q: "Which community was especially blamed and punished most harshly after the 1857 rebellion?", opts: ["Hindus", "Sikhs", "Muslims", "Christians"], ans: 2 },
+      { q: "What long-term effect did the 1857 rebellion have on India's future?", opts: ["It gave India immediate independence from Britain", "It planted the seed of nationalism that eventually led to freedom in 1947", "It ended all forms of Indian resistance permanently", "It caused the Mughal Empire to revive briefly"], ans: 1 },
+    ]
+  }
+];
+
+const allQuestions = [];
+sections.forEach((sec, si) => {
+  sec.questions.forEach((q) => {
+    allQuestions.push({ ...q, sectionIndex: si });
+  });
+});
+
+let studentName = '', studentClass = '';
+
+function startTest() {
+  studentName = document.getElementById('student-name').value.trim();
+  studentClass = document.getElementById('student-class').value.trim();
+  if (!studentName || !studentClass) { alert('Please enter your name and class before starting.'); return; }
+  document.getElementById('header-student').textContent = studentName + ' · ' + studentClass;
+  document.getElementById('cover').style.display = 'none';
+  document.getElementById('test-page').style.display = 'block';
+  renderQuestions();
+  updateProgress();
+}
+
+function renderQuestions() {
+  const container = document.getElementById('questions-container');
+  let html = '';
+  let gi = 0;
+  sections.forEach((sec) => {
+    html += `<div class="section-label">${sec.label}</div>`;
+    html += `<div class="section-desc">${sec.desc}</div>`;
+    sec.questions.forEach((q) => {
+      const i = gi;
+      html += `
+        <div class="question-card" id="card-${i}">
+          <div class="q-number">Question ${i + 1} of 30</div>
+          <div class="q-text">${q.q}</div>
+          <div class="options">
+            ${q.opts.map((opt, oi) => `
+              <label class="option-label" id="opt-${i}-${oi}" onclick="updateProgress()">
+                <input type="radio" name="q${i}" value="${oi}">
+                <div class="option-dot"></div>
+                <span>${String.fromCharCode(65+oi)}. ${opt}</span>
+              </label>`).join('')}
+          </div>
+        </div>`;
+      gi++;
+    });
+  });
+  container.innerHTML = html;
+}
+
+function updateProgress() {
+  let answered = 0;
+  allQuestions.forEach((_, i) => { if (document.querySelector(`input[name="q${i}"]:checked`)) answered++; });
+  document.getElementById('progress-fill').style.width = (answered / 30 * 100) + '%';
+  document.getElementById('progress-text').textContent = answered + ' / 30';
+}
+
+function submitTest() {
+  let unanswered = [];
+  allQuestions.forEach((_, i) => { if (!document.querySelector(`input[name="q${i}"]:checked`)) unanswered.push(i + 1); });
+  if (unanswered.length > 0) {
+    const warn = document.getElementById('warning');
+    warn.style.display = 'block';
+    warn.textContent = `⚠️ Please answer all questions. Unanswered: Q${unanswered.slice(0,6).join(', Q')}${unanswered.length > 6 ? '...' : ''}`;
+    warn.scrollIntoView({ behavior: 'smooth' });
+    return;
+  }
+  let score = 0;
+  const userAnswers = [];
+  const sectionScores = new Array(sections.length).fill(0);
+  allQuestions.forEach((q, i) => {
+    const val = parseInt(document.querySelector(`input[name="q${i}"]:checked`).value);
+    userAnswers.push(val);
+    if (val === q.ans) { score++; sectionScores[q.sectionIndex]++; }
+  });
+  showResults(score, userAnswers, sectionScores);
+}
+
+function showResults(score, userAnswers, sectionScores) {
+  document.getElementById('test-page').style.display = 'none';
+  document.getElementById('results-page').style.display = 'block';
+  const pct = Math.round(score / 30 * 100);
+  document.getElementById('result-name').textContent = studentName + ' · ' + studentClass;
+  document.getElementById('result-score').textContent = score;
+  document.getElementById('result-percent').textContent = pct + '%';
+
+  let grade, gradeClass, message;
+  if (pct >= 90) { grade = 'Grade A — Excellent'; gradeClass = 'grade-A'; message = 'Outstanding! You have mastered the entire unit on the Rise of British in India. Brilliant work!'; }
+  else if (pct >= 75) { grade = 'Grade B — Good'; gradeClass = 'grade-B'; message = 'Well done! You have a strong understanding. Review the sections where you lost marks.'; }
+  else if (pct >= 50) { grade = 'Grade C — Satisfactory'; gradeClass = 'grade-C'; message = 'Good effort! Re-read the stories and notes for the sections you found difficult.'; }
+  else { grade = 'Grade D — Needs Improvement'; gradeClass = 'grade-D'; message = 'Do not give up. Go back to your notes and stories, then try again. You can improve!'; }
+
+  document.getElementById('result-grade').textContent = grade;
+  document.getElementById('result-grade').className = 'score-grade ' + gradeClass;
+  document.getElementById('result-message').textContent = message;
+
+  let chipsHtml = '';
+  sections.forEach((s, i) => {
+    chipsHtml += `<div class="sec-score-chip"><div class="sec-name">${s.short}</div><div class="sec-val">${sectionScores[i]}/5</div></div>`;
+  });
+  document.getElementById('section-scores').innerHTML = chipsHtml;
+
+  let detailHtml = '';
+  let gi = 0;
+  sections.forEach((sec, si) => {
+    detailHtml += `<div class="result-section-label">${sec.label} — ${sectionScores[si]}/5</div>`;
+    sec.questions.forEach((q) => {
+      const i = gi;
+      const isCorrect = userAnswers[i] === q.ans;
+      detailHtml += `
+        <div class="result-item ${isCorrect ? 'correct-item' : 'wrong-item'}">
+          <div class="result-q">Q${i+1}. ${q.q}</div>
+          <div class="result-your ${isCorrect ? 'correct' : 'wrong'}">
+            Your answer: ${String.fromCharCode(65+userAnswers[i])}. ${q.opts[userAnswers[i]]} ${isCorrect ? '✓' : '✗'}
+          </div>
+          ${!isCorrect ? `<div class="result-correct-ans">✓ Correct: ${String.fromCharCode(65+q.ans)}. ${q.opts[q.ans]}</div>` : ''}
+        </div>`;
+      gi++;
+    });
+  });
+  document.getElementById('result-details').innerHTML = detailHtml;
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function retryTest() {
+  document.getElementById('results-page').style.display = 'none';
+  document.getElementById('cover').style.display = 'flex';
+  document.getElementById('student-name').value = '';
+  document.getElementById('student-class').value = '';
+  document.getElementById('warning').style.display = 'none';
+}
+</script>
+</body>
+</html>
